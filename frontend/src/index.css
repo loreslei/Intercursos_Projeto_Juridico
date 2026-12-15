@@ -1,0 +1,46 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* O tamanho da fonte Ã© controlado via font-size do <html> (A+ / A-). */
+html { font-size: 100%; }
+body { @apply bg-light-surface text-light-on-surface font-body antialiased; }
+[hidden] { display: none !important; }
+
+/* Componentes do design system */
+@layer components {
+  .foco { @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary; }
+  .btn-primario {
+    @apply foco inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md
+      rounded-full bg-light-primary text-light-on-primary font-label text-label-lg border border-light-primary
+      hover:bg-light-primary-container transition-colors duration-state-change
+      disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-secundario {
+    @apply foco inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md
+      rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg
+      border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change;
+  }
+  .cartao { @apply bg-light-surface-container-lowest border border-light-outline-variant rounded; }
+  .campo {
+    @apply w-full rounded border border-light-outline-variant bg-light-surface-container-lowest
+      px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface
+      placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none;
+  }
+}
+
+/* Modo Alto Contraste (fundo escuro, texto branco e acentos amarelos) */
+html.hc-mode body, html.hc-mode .hc-surface { background-color: #0F1115 !important; color: #FFFFFF !important; border-color: #FACC15 !important; }
+html.hc-mode .hc-card, html.hc-mode .btn-secundario, html.hc-mode .cartao, html.hc-mode .campo { background-color: #1A1D24 !important; color: #FFFFFF !important; border-color: #FACC15 !important; }
+html.hc-mode .hc-card * { color: inherit; }
+html.hc-mode .hc-muted { color: #FDE047 !important; }
+html.hc-mode .hc-primary-btn, html.hc-mode .btn-primario { background-color: #FACC15 !important; color: #0F1115 !important; border-color: #FACC15 !important; }
+html.hc-mode .hc-accent-text { color: #FACC15 !important; }
+html.hc-mode .hc-accent-bg { background-color: #FACC15 !important; }
+html.hc-mode .hc-selected { border-color: #FACC15 !important; border-width: 2px; }
+html.hc-mode footer, html.hc-mode header, html.hc-mode main { color: #FFFFFF; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
