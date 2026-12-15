@@ -128,13 +128,13 @@ export default function Resultado({ resultado, onReiniciar }) {
                 </span>
                 <span
                   aria-hidden="true"
-                  className={`w-[24px] h-[24px] min-w-[24px] min-h-[24px] aspect-square shrink-0 flex-none rounded-[6px] border-[1.5px] inline-flex items-center justify-center transition-colors duration-state-change ${
+                  className={`w-[24px] h-[24px] min-w-[24px] min-h-[24px] aspect-square shrink-0 flex-none rounded-[6px] inline-flex items-center justify-center transition-colors duration-state-change ${
                     ativo
-                      ? "hc-primary-btn indicador-ativo text-light-on-primary"
-                      : "border-light-outline-variant bg-transparent"
+                      ? "hc-primary-btn indicador-ativo border-0 text-white"
+                      : "border-[1.5px] border-light-outline-variant bg-light-surface-container-lowest"
                   }`}
                 >
-                  {ativo && <Check size={14} strokeWidth={2.25} absoluteStrokeWidth />}
+                  {ativo && <Check size={14} strokeWidth={2.75} absoluteStrokeWidth />}
                 </span>
               </button>
             );

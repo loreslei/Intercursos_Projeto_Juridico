@@ -47,7 +47,7 @@ export default function BarraAcessibilidade({ conteudoRef, onInicio }) {
   const btnFonte =
     "foco px-gutter-sm py-gutter-xs font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed";
   const pill =
-    "hc-card foco inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface hover:border-light-primary transition-colors duration-state-change cursor-pointer aria-pressed:border-light-primary";
+    "hc-card foco inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface hover:border-light-primary transition-colors duration-state-change cursor-pointer aria-pressed:border-light-primary aria-pressed:bg-light-surface-container-low";
 
   return (
     <header className="hc-surface sticky top-0 z-30 bg-light-surface-container-lowest border-b-[1.5px] border-light-outline-variant">

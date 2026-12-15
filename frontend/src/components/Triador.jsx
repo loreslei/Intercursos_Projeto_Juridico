@@ -24,13 +24,13 @@ function IndicadorRadio({ ativo }) {
   return (
     <span
       aria-hidden="true"
-      className={`w-[24px] h-[24px] min-w-[24px] min-h-[24px] aspect-square shrink-0 flex-none rounded-full border-[1.5px] inline-flex items-center justify-center transition-colors duration-state-change ${
+      className={`w-[24px] h-[24px] min-w-[24px] min-h-[24px] aspect-square shrink-0 flex-none rounded-full inline-flex items-center justify-center transition-colors duration-state-change ${
         ativo
-          ? "hc-primary-btn indicador-ativo text-light-on-primary"
-          : "border-light-outline-variant bg-transparent"
+          ? "hc-primary-btn indicador-ativo border-0 text-white"
+          : "border-[1.5px] border-light-outline-variant bg-light-surface-container-lowest"
       }`}
     >
-      {ativo && <Check size={14} strokeWidth={2.25} absoluteStrokeWidth />}
+      {ativo && <Check size={14} strokeWidth={2.75} absoluteStrokeWidth />}
     </span>
   );
 }
@@ -128,8 +128,14 @@ export default function Triador({ onResultado, onVoltar }) {
                   className={`${classeCardOpcao(ativo)} p-gutter-lg flex items-center justify-between gap-gutter-md`}
                 >
                   <span className="flex items-center gap-gutter-md min-w-0">
-                    <span className="hc-card w-[44px] h-[44px] rounded-sm bg-light-surface-container border border-light-outline-variant shrink-0 flex-none inline-flex items-center justify-center">
-                      <Icone size={24} strokeWidth={1.75} absoluteStrokeWidth className="text-light-primary hc-accent-text" aria-hidden="true" />
+                    <span
+                      className={`w-[44px] h-[44px] rounded-sm shrink-0 flex-none inline-flex items-center justify-center transition-colors duration-state-change ${
+                        ativo
+                          ? "hc-primary-btn indicador-ativo border-0 text-white"
+                          : "hc-card bg-light-surface-container-lowest border border-light-outline-variant text-[#111827]"
+                      }`}
+                    >
+                      <Icone size={24} strokeWidth={ativo ? 2.15 : 1.85} absoluteStrokeWidth aria-hidden="true" />
                     </span>
                     <span className="flex flex-col gap-gutter-xs min-w-0">
                       <span className="font-title text-title-lg">{c.nome}</span>

@@ -36,37 +36,36 @@ html[data-paleta="padrao"] {
 }
 
 /* ==========================================================================
- * PLANO 2 ("plano2") — Periwinkle, Lilás/Rosa Pastel e Marinho Suave
- * Baseado na paleta pastel azul-gelo -> violeta -> rosa com tipografia marinho
+ * PLANO 2 ("plano2") — Periwinkle, Lilás/Rosa Pastel, Verde Menta e Marinho
  * ========================================================================== */
 html[data-paleta="plano2"] {
-  --c-primary: #5E6AD2;
+  --c-primary: #4B56D2;
   --c-on-primary: #FFFFFF;
-  --c-primary-container: #4E58BE;
-  --c-primary-fill: linear-gradient(95deg, #5B8AF5 0%, #9E6FF4 52%, #EA64C8 100%);
-  --c-primary-fill-hover: linear-gradient(95deg, #4B79E6 0%, #8C5CE5 52%, #D752B5 100%);
-  --c-secondary: #C0358E;
-  --c-secondary-container: #FCE6F5;
-  --c-on-secondary-container: #731853;
+  --c-primary-container: #3D47B8;
+  --c-primary-fill: linear-gradient(95deg, #436EE6 0%, #7E4EEA 52%, #CF3FA8 100%);
+  --c-primary-fill-hover: linear-gradient(95deg, #355FD8 0%, #6D3EDB 52%, #BC3096 100%);
+  --c-secondary: #0D7A5F;
+  --c-secondary-container: #DDF7EE;
+  --c-on-secondary-container: #0A4F3E;
   --c-error: #BA1A1A;
   --c-error-container: #FFE2E5;
   --c-on-error-container: #8C1020;
   --c-surface: #F2F6FF;
   --c-page-bg: linear-gradient(135deg, #E6F1FF 0%, #F5F7FF 48%, #FDF1FA 100%);
   --c-surface-lowest: #FFFFFF;
-  --c-surface-low: #F5F3FF;
-  --c-surface-container: #FCE9F7;
+  --c-surface-low: #F4F3FF;
+  --c-surface-container: #EEF1FC;
   --c-surface-high: #E2E7FA;
-  --c-on-surface: #222B45;
-  --c-on-surface-variant: #5C6684;
+  --c-on-surface: #1D243B;
+  --c-on-surface-variant: #555F7D;
   --c-outline: #8B95B5;
   --c-outline-variant: #D6DDF4;
 
   /* Variáveis do HeroUI Calendar */
-  --accent: #7A6FF0;
+  --accent: #5558E3;
   --accent-foreground: #FFFFFF;
   --border: #D6DDF4;
-  --focus: #5E6AD2;
+  --focus: #4B56D2;
 }
 
 body {
@@ -89,20 +88,31 @@ svg {
 @layer components {
   .btn-primario {
     background: var(--c-primary-fill);
+    background-origin: border-box;
+    background-clip: border-box;
+    background-repeat: no-repeat;
     @apply foco inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md
-      rounded-full text-light-on-primary font-label text-label-lg border border-transparent
+      rounded-full text-light-on-primary font-label text-label-lg border-0
       transition-all duration-state-change cursor-pointer
       disabled:opacity-40 disabled:cursor-not-allowed;
   }
   .btn-primario:hover:not(:disabled) {
     background: var(--c-primary-fill-hover);
+    background-origin: border-box;
+    background-clip: border-box;
+    background-repeat: no-repeat;
   }
   .indicador-ativo {
     background: var(--c-primary-fill);
-    border-color: transparent;
+    background-origin: border-box;
+    background-clip: border-box;
+    background-repeat: no-repeat;
   }
   .barra-progresso-ativa {
     background: var(--c-primary-fill);
+    background-origin: border-box;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
   }
   .btn-secundario {
     @apply foco inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md

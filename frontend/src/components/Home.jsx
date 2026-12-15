@@ -34,7 +34,7 @@ export default function Home({ onIniciar }) {
           <ol className="flex flex-col gap-gutter-md">
             {PASSOS.map(([titulo, texto], i) => (
               <li key={titulo} className="flex items-start gap-gutter-md">
-                <span className="hc-card w-8 h-8 aspect-square rounded-full inline-flex items-center justify-center font-label text-label-sm tabular-nums text-light-primary hc-accent-text bg-light-surface-container border border-light-outline-variant shrink-0 flex-none">
+                <span className="hc-card w-8 h-8 aspect-square rounded-full inline-flex items-center justify-center font-label text-label-sm tabular-nums text-[#111827] bg-light-surface-container-lowest border border-light-outline-variant shrink-0 flex-none">
                   {i + 1}
                 </span>
                 <div className="flex flex-col gap-gutter-xs">
@@ -51,9 +51,9 @@ export default function Home({ onIniciar }) {
         <div
           role="region"
           aria-label="Aviso legal informativo"
-          className="hc-card flex items-start gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant"
+          className="hc-card flex items-start gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant"
         >
-          <Info size={20} strokeWidth={1.75} absoluteStrokeWidth className="text-light-primary hc-accent-text shrink-0 mt-0.5" aria-hidden="true" />
+          <Info size={20} strokeWidth={1.85} absoluteStrokeWidth className="text-[#111827] hc-accent-text shrink-0 mt-0.5" aria-hidden="true" />
           <div className="flex flex-col gap-gutter-xs">
             <h3 className="font-label text-label-lg">Aviso importante sobre esta ferramenta</h3>
             <p className="font-body text-body-sm text-light-on-surface-variant hc-muted text-pretty">
