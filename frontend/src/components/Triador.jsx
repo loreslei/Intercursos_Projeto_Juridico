@@ -1,8 +1,15 @@
 import { useEffect, useState } from "react";
-import { CheckCircle2, Circle, HeartPulse, Home, Leaf, Loader2, Scale, ShoppingBag, Users } from "lucide-react";
+import { Check, HeartPulse, Home, Leaf, Loader2, Scale, ShoppingBag, Users } from "lucide-react";
 import { buscarCategorias, enviarTriagem } from "../api";
 
-const ICONES = { "shopping-cart": ShoppingBag, users: Users, "heart-pulse": HeartPulse, leaf: Leaf, home: Home, scale: Scale };
+const ICONES = {
+  "shopping-cart": ShoppingBag,
+  users: Users,
+  "heart-pulse": HeartPulse,
+  leaf: Leaf,
+  home: Home,
+  scale: Scale,
+};
 
 // Etapa 2: perguntas. "chave" é o campo enviado ao backend; "sim"/"nao" são os rótulos das opções.
 const PERGUNTAS = [
@@ -11,6 +18,22 @@ const PERGUNTAS = [
   { chave: "risco_imediato", texto: "Há risco imediato à saúde ou à vida?", sim: "Sim, é urgente", nao: "Não há risco imediato" },
   { chave: "afeta_coletivo", texto: "O problema afeta várias pessoas da comunidade ou apenas você?", sim: "Várias pessoas", nao: "Apenas eu / minha família" },
 ];
+
+/** Indicador circular uniforme (mesmo diâmetro exato em todas as opções das etapas 1 e 2). */
+function IndicadorRadio({ ativo }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`w-6 h-6 min-w-[1.5rem] min-h-[1.5rem] aspect-square shrink-0 flex-none rounded-full border-[1.5px] inline-flex items-center justify-center transition-colors duration-state-change ${
+        ativo
+          ? "hc-primary-btn bg-light-primary border-light-primary text-light-on-primary"
+          : "border-light-outline-variant bg-transparent"
+      }`}
+    >
+      {ativo && <Check className="w-3.5 h-3.5 stroke-[2.75]" />}
+    </span>
+  );
+}
 
 export default function Triador({ onResultado, onVoltar }) {
   const [etapa, setEtapa] = useState(1); // 1 = tema; 2 = perfil e urgência
@@ -22,36 +45,65 @@ export default function Triador({ onResultado, onVoltar }) {
   const [erro, setErro] = useState("");
 
   useEffect(() => {
-    buscarCategorias().then(setCategorias).catch((e) => setErro(e.message)).finally(() => setCarregando(false));
+    buscarCategorias()
+      .then(setCategorias)
+      .catch((e) => setErro(e.message))
+      .finally(() => setCarregando(false));
   }, []);
 
   const completo = PERGUNTAS.every((p) => typeof respostas[p.chave] === "boolean");
 
   const enviar = async () => {
-    setEnviando(true); setErro("");
+    setEnviando(true);
+    setErro("");
     try {
       onResultado(await enviarTriagem({ categoria, ...respostas }));
     } catch (e) {
-      setErro(e.message); setEnviando(false);
+      setErro(e.message);
+      setEnviando(false);
     }
   };
 
   const nomeEtapa = etapa === 1 ? "Tema do problema" : "Perfil e urgência";
+  const classeCardOpcao = (ativo) =>
+    `foco hc-card text-left rounded border transition-colors duration-state-change cursor-pointer ${
+      ativo
+        ? "hc-selected border-light-primary bg-light-surface-container-low"
+        : "border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary"
+    }`;
 
   return (
     <div className="flex flex-col gap-gutter-xl">
       <section aria-label="Progresso da triagem" className="flex flex-col gap-gutter-sm">
         <div className="flex items-center justify-between gap-gutter-md">
-          <span className="font-label text-label-md text-light-primary hc-accent-text">Etapa {etapa} de 2 · {nomeEtapa}</span>
+          <span className="font-label text-label-md text-light-primary hc-accent-text">
+            Etapa {etapa} de 2 · {nomeEtapa}
+          </span>
         </div>
-        <div className="w-full h-2 bg-light-surface-container-high rounded-full overflow-hidden"
-          role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={etapa * 50}>
-          <div className="hc-accent-bg h-full bg-light-primary transition-all duration-surface-enter" style={{ width: `${etapa * 50}%` }} />
+        <div
+          className="w-full h-2 bg-light-surface-container-high rounded-full overflow-hidden"
+          role="progressbar"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={etapa * 50}
+        >
+          <div
+            className="hc-accent-bg h-full bg-light-primary transition-all duration-surface-enter"
+            style={{ width: `${etapa * 50}%` }}
+          />
         </div>
       </section>
 
-      {erro && <p role="alert" className="bg-light-error-container text-light-on-error-container border border-light-error rounded p-gutter-md font-body text-body-md">{erro}</p>}
-      {carregando && <p className="flex items-center gap-gutter-sm font-label text-label-lg"><Loader2 className="animate-spin" size={20} aria-hidden="true" /> Carregando…</p>}
+      {erro && (
+        <p role="alert" className="bg-light-error-container text-light-on-error-container border border-light-error rounded p-gutter-md font-body text-body-md">
+          {erro}
+        </p>
+      )}
+      {carregando && (
+        <p className="flex items-center gap-gutter-sm font-label text-label-lg">
+          <Loader2 className="animate-spin w-5 h-5" aria-hidden="true" /> Carregando…
+        </p>
+      )}
 
       {!carregando && etapa === 1 && (
         <section className="flex flex-col gap-gutter-lg">
@@ -67,27 +119,36 @@ export default function Triador({ onResultado, onVoltar }) {
               const Icone = ICONES[c.icone] || Scale;
               const ativo = categoria === c.slug;
               return (
-                <button key={c.slug} type="button" role="radio" aria-checked={ativo} onClick={() => setCategoria(c.slug)}
-                  className={`foco hc-card text-left rounded p-gutter-lg flex items-center justify-between gap-gutter-md border transition-colors duration-state-change
-                    ${ativo ? "hc-selected border-light-primary bg-light-surface-container-low" : "border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary"}`}>
-                  <span className="flex items-center gap-gutter-md">
-                    <Icone size={32} className="text-light-primary hc-accent-text shrink-0" aria-hidden="true" />
-                    <span className="flex flex-col gap-gutter-xs">
+                <button
+                  key={c.slug}
+                  type="button"
+                  role="radio"
+                  aria-checked={ativo}
+                  onClick={() => setCategoria(c.slug)}
+                  className={`${classeCardOpcao(ativo)} p-gutter-lg flex items-center justify-between gap-gutter-md`}
+                >
+                  <span className="flex items-center gap-gutter-md min-w-0">
+                    <span className="w-8 h-8 shrink-0 flex-none inline-flex items-center justify-center">
+                      <Icone className="w-8 h-8 text-light-primary hc-accent-text" aria-hidden="true" />
+                    </span>
+                    <span className="flex flex-col gap-gutter-xs min-w-0">
                       <span className="font-title text-title-lg">{c.nome}</span>
                       <span className="font-body text-body-sm text-light-on-surface-variant hc-muted">{c.descricao}</span>
                     </span>
                   </span>
-                  {ativo
-                    ? <CheckCircle2 size={24} className="text-light-primary hc-accent-text shrink-0" aria-hidden="true" />
-                    : <Circle size={24} className="text-light-outline-variant shrink-0" aria-hidden="true" />}
+                  <IndicadorRadio ativo={ativo} />
                 </button>
               );
             })}
           </div>
 
           <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
-            <button type="button" onClick={onVoltar} className="btn-secundario">Voltar ao início</button>
-            <button type="button" onClick={() => setEtapa(2)} disabled={!categoria} className="btn-primario">Continuar para etapa 2</button>
+            <button type="button" onClick={onVoltar} className="btn-secundario">
+              Voltar ao início
+            </button>
+            <button type="button" onClick={() => setEtapa(2)} disabled={!categoria} className="btn-primario">
+              Continuar para etapa 2
+            </button>
           </div>
         </section>
       )}
@@ -104,27 +165,40 @@ export default function Triador({ onResultado, onVoltar }) {
           <div className="flex flex-col gap-gutter-md">
             {PERGUNTAS.map((p, i) => (
               <fieldset key={p.chave} className="cartao p-gutter-lg flex flex-col gap-gutter-md">
-                <legend className="font-title text-title-lg">{i + 1}. {p.texto}</legend>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-                  {[[true, p.sim], [false, p.nao]].map(([valor, rotulo]) => (
-                    <label key={rotulo}
-                      className={`hc-card flex items-center gap-gutter-sm p-gutter-md rounded border cursor-pointer transition-colors duration-state-change
-                        ${respostas[p.chave] === valor ? "hc-selected border-light-primary bg-light-surface-container-low" : "border-light-outline-variant hover:border-light-primary"}`}>
-                      <input type="radio" name={p.chave} checked={respostas[p.chave] === valor}
-                        onChange={() => setRespostas((r) => ({ ...r, [p.chave]: valor }))}
-                        className="h-5 w-5 accent-light-primary" />
-                      <span className="font-label text-label-lg">{rotulo}</span>
-                    </label>
-                  ))}
+                <legend className="font-title text-title-lg">
+                  {i + 1}. {p.texto}
+                </legend>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md" role="radiogroup" aria-label={p.texto}>
+                  {[
+                    [true, p.sim],
+                    [false, p.nao],
+                  ].map(([valor, rotulo]) => {
+                    const ativo = respostas[p.chave] === valor;
+                    return (
+                      <button
+                        key={rotulo}
+                        type="button"
+                        role="radio"
+                        aria-checked={ativo}
+                        onClick={() => setRespostas((r) => ({ ...r, [p.chave]: valor }))}
+                        className={`${classeCardOpcao(ativo)} p-gutter-md flex items-center justify-between gap-gutter-md`}
+                      >
+                        <span className="font-label text-label-lg">{rotulo}</span>
+                        <IndicadorRadio ativo={ativo} />
+                      </button>
+                    );
+                  })}
                 </div>
               </fieldset>
             ))}
           </div>
 
           <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
-            <button type="button" onClick={() => setEtapa(1)} className="btn-secundario">Voltar</button>
+            <button type="button" onClick={() => setEtapa(1)} className="btn-secundario">
+              Voltar
+            </button>
             <button type="button" onClick={enviar} disabled={!completo || enviando} className="btn-primario">
-              {enviando && <Loader2 className="animate-spin" size={18} aria-hidden="true" />} Ver órgão indicado
+              {enviando && <Loader2 className="animate-spin w-[1.125rem] h-[1.125rem]" aria-hidden="true" />} Ver órgão indicado
             </button>
           </div>
         </section>

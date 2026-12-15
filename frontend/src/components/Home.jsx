@@ -1,4 +1,4 @@
-import { Globe, Info } from "lucide-react";
+import { Info } from "lucide-react";
 
 const PASSOS = [
   ["Escolha o tema do problema", "Compras, saúde, família, vizinhança ou direitos da comunidade."],
@@ -11,11 +11,6 @@ export default function Home({ onIniciar }) {
     <div className="flex flex-col gap-section">
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
         <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
-          <div className="hc-card inline-flex items-center gap-gutter-xs self-start px-gutter-md py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant">
-            <Globe size={16} className="text-light-secondary hc-accent-text" aria-hidden="true" />
-            <span className="font-label text-label-sm text-light-on-surface-variant hc-muted">ODS 16 e ODS 10 · Acesso à Justiça</span>
-          </div>
-
           <h1 className="font-display text-display-lg-mobile md:text-display-lg text-balance">
             Descubra onde buscar ajuda para o seu problema, sem termos difíceis.
           </h1>
@@ -26,7 +21,9 @@ export default function Home({ onIniciar }) {
           </p>
 
           <div className="pt-gutter-sm">
-            <button type="button" onClick={onIniciar} className="btn-primario">Descobrir onde buscar ajuda</button>
+            <button type="button" onClick={onIniciar} className="btn-primario">
+              Descobrir onde buscar ajuda
+            </button>
           </div>
         </div>
 
@@ -37,7 +34,9 @@ export default function Home({ onIniciar }) {
           <ol className="flex flex-col gap-gutter-md">
             {PASSOS.map(([titulo, texto], i) => (
               <li key={titulo} className="flex items-start gap-gutter-md">
-                <span className="hc-card font-label text-label-sm text-light-primary hc-accent-text bg-light-surface-container border border-light-outline-variant rounded px-gutter-sm py-gutter-xs shrink-0">{i + 1}</span>
+                <span className="hc-card w-8 h-8 aspect-square rounded-full inline-flex items-center justify-center font-label text-label-sm tabular-nums text-light-primary hc-accent-text bg-light-surface-container border border-light-outline-variant shrink-0 flex-none">
+                  {i + 1}
+                </span>
                 <div className="flex flex-col gap-gutter-xs">
                   <h3 className="font-label text-label-lg">{titulo}</h3>
                   <p className="font-body text-body-sm text-light-on-surface-variant hc-muted">{texto}</p>
@@ -49,9 +48,12 @@ export default function Home({ onIniciar }) {
       </section>
 
       <section aria-label="Aviso legal">
-        <div role="region" aria-label="Aviso legal informativo"
-          className="hc-card flex items-start gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant">
-          <Info size={22} className="text-light-primary hc-accent-text shrink-0 mt-0.5" aria-hidden="true" />
+        <div
+          role="region"
+          aria-label="Aviso legal informativo"
+          className="hc-card flex items-start gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant"
+        >
+          <Info className="w-[1.375rem] h-[1.375rem] text-light-primary hc-accent-text shrink-0 mt-0.5" aria-hidden="true" />
           <div className="flex flex-col gap-gutter-xs">
             <h3 className="font-label text-label-lg">Aviso importante sobre esta ferramenta</h3>
             <p className="font-body text-body-sm text-light-on-surface-variant hc-muted text-pretty">
