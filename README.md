@@ -1,79 +1,135 @@
 # Guia Cidadão – Triador Pré-Processual
 
-Sistema web de Tecnologia Cívica e Acesso à Justiça (ODS 16 e ODS 10). Ajuda o cidadão a descobrir qual órgão
-procurar (Ministério Público, Defensoria Pública, Juizado Especial Cível ou Procon), entender seus direitos em
-linguagem simples e gerar um checklist de documentos em PDF.
+Sistema web de Tecnologia Cívica e Acesso à Justiça alinhado aos **ODS 16** (Paz, Justiça e Instituições Eficazes) e **ODS 10** (Redução das Desigualdades). Ajuda o cidadão a descobrir qual órgão público procurar (**Ministério Público**, **Defensoria Pública**, **Juizado Especial Cível** ou **Procon**), entender seus direitos em linguagem simples e gerar um checklist personalizado de documentos em PDF (com tipografia **Google Sans**).
 
-> ⚠️ Ferramenta **informativa e de triagem administrativa**. Não substitui advogado, defensor público ou promotor.
-> O conteúdo do `seed_dados` deve ser revisado por operadores jurídicos antes de ir para produção.
+> ⚠️ Ferramenta **informativa e de triagem administrativa**. Não substitui advogado, defensor público ou promotor de justiça. O conteúdo inicial do comando `seed_dados` deve ser revisado por operadores jurídicos antes de uso oficial.
 
-## Estrutura
+---
 
-```
-backend/    Django + DRF (API REST, Django Admin, comando seed_dados)
-frontend/   React + Vite + Tailwind (SPA, pronta para Netlify)
-```
+## Estrutura do Repositório
 
-Endpoints: `GET /api/categorias/` · `POST /api/triagem/` · Admin em `/admin/`.
-
-Exemplo de `POST /api/triagem/`:
-```json
-{"categoria":"consumo","envolve_empresa":true,"pode_pagar_advogado":false,"risco_imediato":false,"afeta_coletivo":false}
+```text
+backend/    API REST em Python (Django + Django REST Framework + Admin + seed_dados)
+frontend/   SPA em React 19 + Vite + TypeScript + Tailwind CSS v4 + HeroUI Calendar + jsPDF
 ```
 
-## Rodando o backend (Python 3.10+)
+---
 
-```bash
+## Como rodar localmente (Passo a Passo)
+
+### Pré-requisitos
+- **Python 3.10+**
+- **Node.js 18+** (recomendado Node 20+) e **npm**
+
+Você vai usar **dois terminais abertos simultaneamente**: um para o **backend** (`localhost:8000`) e outro para o **frontend** (`localhost:5173`).
+
+### 1. Subir o Backend (Terminal 1)
+
+Entre na pasta `backend`, crie e ative o ambiente virtual, instale as dependências, crie o banco SQLite e popule os dados iniciais:
+
+**No Windows (PowerShell):**
+```powershell
 cd backend
 python -m venv .venv
-# Windows: .venv\Scripts\activate    |  Linux/macOS: source .venv/bin/activate
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-cp .env.example .env            # Windows: copy .env.example .env
-python manage.py makemigrations triagem
+Copy-Item .env.example .env
 python manage.py migrate
-python manage.py seed_dados     # popula regras, órgãos, documentos e glossário
-python manage.py createsuperuser
-python manage.py runserver      # http://localhost:8000
+python manage.py seed_dados
+python manage.py createsuperuser   # opcional: para acessar /admin/
+python manage.py runserver
 ```
 
-Use `python manage.py seed_dados --limpar` para recriar tudo do zero. Depois, em `/admin/`, operadores
-editam `CategoriaProblema`, `OrgaoPublico`, `DocumentoNecessario`, `RegraTriagem` (e o glossário).
+**No Linux / macOS:**
+```bash
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+python manage.py migrate
+python manage.py seed_dados
+python manage.py createsuperuser   # opcional: para acessar /admin/
+python manage.py runserver
+```
 
-### Como funcionam as regras
-Cada `RegraTriagem` tem condições opcionais (categoria, envolve empresa, pode pagar advogado, risco imediato,
-afeta coletivo). Campo vazio = "não importa". Vence a regra **ativa** que casa com as respostas e tem maior
-`prioridade`; empate vai para a mais específica. Sem regra aplicável, o fallback é a Defensoria Pública.
+> **Dica:** caso o PowerShell bloqueie a ativação do `.venv`, você pode rodar os comandos diretamente pelo executável do ambiente virtual sem precisar ativar:
+> `.\.venv\Scripts\python.exe manage.py runserver`
 
-## Rodando o frontend (Node 18+)
+Com o servidor rodando, verifique:
+- API de categorias: `http://localhost:8000/api/categorias/`
+- Painel Administrativo (Django Admin): `http://localhost:8000/admin/`
+- Para recriar os dados iniciais do zero a qualquer momento: `python manage.py seed_dados --limpar`
 
+### 2. Subir o Frontend (Terminal 2)
+
+Em um segundo terminal, entre na pasta `frontend`, instale os pacotes, configure o `.env` apontando para a API local e inicie o Vite:
+
+**No Windows (PowerShell):**
+```powershell
+cd frontend
+npm install
+Copy-Item .env.example .env
+npm run dev
+```
+
+**No Linux / macOS:**
 ```bash
 cd frontend
 npm install
-cp .env.example .env            # VITE_API_URL=http://localhost:8000/api
-npm run dev                     # http://localhost:5173
+cp .env.example .env
+npm run dev
 ```
 
-Build de produção: `npm run build` (saída em `frontend/dist`).
+Abra no navegador: **`http://localhost:5173`**
 
-## Deploy do frontend no Netlify
+Para gerar o build de produção localmente:
+```bash
+cd frontend
+npm run build
+```
 
-1. Suba o repositório para GitHub/GitLab.
-2. No Netlify: **Add new site → Import an existing project** e escolha o repositório.
-3. O `frontend/netlify.toml` já define `base = frontend`, build `npm run build`, publicação em `dist` e o redirect
-   SPA `/* → /index.html (200)`.
-4. Em **Site settings → Environment variables**, crie `VITE_API_URL` com a URL pública da API
-   (ex.: `https://sua-api.onrender.com/api`) e faça um novo deploy.
-5. No backend, inclua a URL do Netlify em `CORS_ALLOWED_ORIGINS` (sem barra final).
+---
 
-## Deploy do backend (separado)
+## Alternando a Paleta de Cores (Plano 1 vs. Plano 2)
 
-Qualquer host Python (Render, Railway, Fly.io, VPS):
+O frontend possui duas paletas completas configuradas por variáveis CSS. Para alternar toda a interface, edite apenas a constante `PALETA_ATIVA` em `frontend/src/paleta.js`:
 
-- Variáveis: `SECRET_KEY` (forte), `DEBUG=False`, `ALLOWED_HOSTS=seu-dominio`, `CORS_ALLOWED_ORIGINS=https://seu-site.netlify.app`,
-  `DATABASE_URL=postgres://...` (PostgreSQL; sem ela usa SQLite).
-- Build: `pip install -r requirements.txt && python manage.py migrate && python manage.py collectstatic --noinput && python manage.py seed_dados`
-- Start: `gunicorn config.wsgi`
+```js
+export const PALETA_ATIVA = "plano2"; // ou "padrao"
+```
 
-## Acessibilidade
-Barra persistente com `A+`/`A-`/Resetar, alto contraste e leitura em voz alta (Web Speech API, pt-BR). As
-preferências de fonte e contraste ficam salvas no navegador.
+- `"padrao"` — Azul Cívico Cobalto (`#00288E`) + Verde Esmeralda (`#006C4A`).
+- `"plano2"` — Periwinkle, Lilás/Rosa Pastel e Marinho Suave (`#222B45`).
+
+---
+
+## Endpoints da API e Motor de Regras
+
+- `GET /api/categorias/` — Lista os temas ativos da Etapa 1.
+- `POST /api/triagem/` — Avalia as respostas e retorna órgão indicado, justificativa, alerta de urgência, glossário e checklist.
+
+Exemplo de corpo para `POST /api/triagem/`:
+```json
+{
+  "categoria": "consumo",
+  "envolve_empresa": true,
+  "pode_pagar_advogado": false,
+  "risco_imediato": false,
+  "afeta_coletivo": false
+}
+```
+
+Cada `RegraTriagem` no Django Admin possui condições booleanas opcionais (vazio = "não importa"). Vence a regra **ativa** compatível com maior `prioridade` (em caso de empate, vence a mais específica). Caso nenhuma regra case, o sistema utiliza a Defensoria Pública como fallback seguro.
+
+---
+
+## Deploy em Produção
+
+### Frontend (Vercel ou Netlify)
+- **Vercel (`frontend/vercel.json`):** importe o repositório com **Root Directory** = `frontend` e defina a variável de ambiente `VITE_API_URL=https://SUA-API.onrender.com/api` (sem barra no final).
+- **Netlify (`frontend/netlify.toml`):** já configurado com `base = "frontend"`, `publish = "dist"` e redirect SPA `/* -> /index.html (200)`. Defina `VITE_API_URL` nas variáveis do site.
+
+### Backend + Banco PostgreSQL (Render + Supabase)
+- Crie um projeto no **Supabase**, copie a connection string do **Session pooler** (porta `5432`) e informe em `DATABASE_URL` no **Render** (o blueprint `render.yaml` na raiz já configura build, migrações, arquivos estáticos e `gunicorn`).
+- Ajuste `ALLOWED_HOSTS` com o domínio do Render (sem `https://`) e `CORS_ALLOWED_ORIGINS` com a URL pública do frontend (ex.: `https://seu-projeto.vercel.app`, sem `/` no final).

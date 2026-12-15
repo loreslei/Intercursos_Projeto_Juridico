@@ -19,18 +19,18 @@ const PERGUNTAS = [
   { chave: "afeta_coletivo", texto: "O problema afeta várias pessoas da comunidade ou apenas você?", sim: "Várias pessoas", nao: "Apenas eu / minha família" },
 ];
 
-/** Indicador circular uniforme (mesmo diâmetro exato em todas as opções das etapas 1 e 2). */
+/** Indicador circular uniforme em pixels inteiros (24x24) para nitidez máxima. */
 function IndicadorRadio({ ativo }) {
   return (
     <span
       aria-hidden="true"
-      className={`w-6 h-6 min-w-[1.5rem] min-h-[1.5rem] aspect-square shrink-0 flex-none rounded-full border-[1.5px] inline-flex items-center justify-center transition-colors duration-state-change ${
+      className={`w-[24px] h-[24px] min-w-[24px] min-h-[24px] aspect-square shrink-0 flex-none rounded-full border-[1.5px] inline-flex items-center justify-center transition-colors duration-state-change ${
         ativo
-          ? "hc-primary-btn bg-light-primary border-light-primary text-light-on-primary"
+          ? "hc-primary-btn indicador-ativo text-light-on-primary"
           : "border-light-outline-variant bg-transparent"
       }`}
     >
-      {ativo && <Check className="w-3.5 h-3.5 stroke-[2.75]" />}
+      {ativo && <Check size={14} strokeWidth={2.25} absoluteStrokeWidth />}
     </span>
   );
 }
@@ -88,7 +88,7 @@ export default function Triador({ onResultado, onVoltar }) {
           aria-valuenow={etapa * 50}
         >
           <div
-            className="hc-accent-bg h-full bg-light-primary transition-all duration-surface-enter"
+            className="hc-accent-bg barra-progresso-ativa h-full transition-all duration-surface-enter"
             style={{ width: `${etapa * 50}%` }}
           />
         </div>
@@ -101,7 +101,7 @@ export default function Triador({ onResultado, onVoltar }) {
       )}
       {carregando && (
         <p className="flex items-center gap-gutter-sm font-label text-label-lg">
-          <Loader2 className="animate-spin w-5 h-5" aria-hidden="true" /> Carregando…
+          <Loader2 size={20} strokeWidth={1.75} absoluteStrokeWidth className="animate-spin shrink-0" aria-hidden="true" /> Carregando…
         </p>
       )}
 
@@ -128,8 +128,8 @@ export default function Triador({ onResultado, onVoltar }) {
                   className={`${classeCardOpcao(ativo)} p-gutter-lg flex items-center justify-between gap-gutter-md`}
                 >
                   <span className="flex items-center gap-gutter-md min-w-0">
-                    <span className="w-8 h-8 shrink-0 flex-none inline-flex items-center justify-center">
-                      <Icone className="w-8 h-8 text-light-primary hc-accent-text" aria-hidden="true" />
+                    <span className="hc-card w-[44px] h-[44px] rounded-sm bg-light-surface-container border border-light-outline-variant shrink-0 flex-none inline-flex items-center justify-center">
+                      <Icone size={24} strokeWidth={1.75} absoluteStrokeWidth className="text-light-primary hc-accent-text" aria-hidden="true" />
                     </span>
                     <span className="flex flex-col gap-gutter-xs min-w-0">
                       <span className="font-title text-title-lg">{c.nome}</span>
@@ -198,7 +198,7 @@ export default function Triador({ onResultado, onVoltar }) {
               Voltar
             </button>
             <button type="button" onClick={enviar} disabled={!completo || enviando} className="btn-primario">
-              {enviando && <Loader2 className="animate-spin w-[1.125rem] h-[1.125rem]" aria-hidden="true" />} Ver órgão indicado
+              {enviando && <Loader2 size={20} strokeWidth={1.75} absoluteStrokeWidth className="animate-spin shrink-0" aria-hidden="true" />} Ver órgão indicado
             </button>
           </div>
         </section>

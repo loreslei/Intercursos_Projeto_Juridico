@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
-import { Contrast, Scale, Volume2, VolumeX } from "lucide-react";
+import { Contrast, Volume2, VolumeX } from "lucide-react";
+import LogoGuiaCidadao from "./LogoGuiaCidadao";
 
 const MIN = 85;
 const MAX = 150;
 const PASSO = 10;
 
-/** Cabeçalho persistente: marca + controles de acessibilidade. */
+/** Cabeçalho persistente: marca monocromática + controles de acessibilidade. */
 export default function BarraAcessibilidade({ conteudoRef, onInicio }) {
   const [fonte, setFonte] = useState(() => {
     const salvo = Number(localStorage.getItem("fonte"));
@@ -52,7 +53,7 @@ export default function BarraAcessibilidade({ conteudoRef, onInicio }) {
     <header className="hc-surface sticky top-0 z-30 bg-light-surface-container-lowest border-b-[1.5px] border-light-outline-variant">
       <div className="max-w-5xl mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
         <button type="button" onClick={onInicio} className="foco flex items-center gap-gutter-sm rounded text-left cursor-pointer">
-          <Scale className="w-7 h-7 text-light-primary hc-accent-text shrink-0" aria-hidden="true" />
+          <LogoGuiaCidadao size={36} className="text-light-on-surface" />
           <span className="flex flex-col">
             <span className="font-headline text-title-lg text-light-on-surface leading-tight">Guia Cidadão</span>
             <span className="font-body text-body-sm text-light-on-surface-variant hc-muted leading-tight">Triador Pré-Processual</span>
@@ -89,14 +90,14 @@ export default function BarraAcessibilidade({ conteudoRef, onInicio }) {
             </button>
           </div>
           <button type="button" className={pill} onClick={() => setContraste((c) => !c)} aria-pressed={contraste}>
-            <Contrast className="w-[1.125rem] h-[1.125rem] shrink-0" aria-hidden="true" /> Alto contraste
+            <Contrast size={16} strokeWidth={1.75} absoluteStrokeWidth className="shrink-0" aria-hidden="true" /> Alto contraste
           </button>
           {suportaVoz && (
             <button type="button" className={pill} onClick={alternarLeitura} aria-pressed={lendo}>
               {lendo ? (
-                <VolumeX className="w-[1.125rem] h-[1.125rem] shrink-0" aria-hidden="true" />
+                <VolumeX size={16} strokeWidth={1.75} absoluteStrokeWidth className="shrink-0" aria-hidden="true" />
               ) : (
-                <Volume2 className="w-[1.125rem] h-[1.125rem] shrink-0" aria-hidden="true" />
+                <Volume2 size={16} strokeWidth={1.75} absoluteStrokeWidth className="shrink-0" aria-hidden="true" />
               )}
               {lendo ? "Parar leitura" : "Ouvir página"}
             </button>

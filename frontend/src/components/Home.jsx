@@ -53,7 +53,7 @@ export default function Home({ onIniciar }) {
           aria-label="Aviso legal informativo"
           className="hc-card flex items-start gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant"
         >
-          <Info className="w-[1.375rem] h-[1.375rem] text-light-primary hc-accent-text shrink-0 mt-0.5" aria-hidden="true" />
+          <Info size={20} strokeWidth={1.75} absoluteStrokeWidth className="text-light-primary hc-accent-text shrink-0 mt-0.5" aria-hidden="true" />
           <div className="flex flex-col gap-gutter-xs">
             <h3 className="font-label text-label-lg">Aviso importante sobre esta ferramenta</h3>
             <p className="font-body text-body-sm text-light-on-surface-variant hc-muted text-pretty">

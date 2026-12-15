@@ -92,8 +92,8 @@ export async function gerarPdf(resultado, marcados, caso) {
       if (d.descricao) texto(d.descricao, { size: 9, gap: 4.5, indent: 11 });
     });
   };
-  doDocs(resultado.documentos.filter((d) => marcados[d.id]), "Já tenho:");
-  doDocs(resultado.documentos.filter((d) => !marcados[d.id]), "Ainda falta reunir:");
+  doDocs(resultado.documentos.filter((d) => marcados[d.id]), "Documentos separados / obrigatórios:");
+  doDocs(resultado.documentos.filter((d) => !marcados[d.id]), "Recomendados ainda pendentes:");
 
   titulo("Resumo do meu caso");
   texto("O que aconteceu?", { bold: true });

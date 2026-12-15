@@ -1,19 +1,84 @@
 ﻿@import "tailwindcss";
 @config "../tailwind.config.js";
 
-/* Variáveis de tema alinhadas ao HeroUI Calendar e ao design system Guia Cidadão */
-:root {
+/* ==========================================================================
+ * PLANO 1 ("padrao") — Azul Cívico Cobalto + Verde Esmeralda
+ * ========================================================================== */
+:root,
+html[data-paleta="padrao"] {
+  --c-primary: #00288E;
+  --c-on-primary: #FFFFFF;
+  --c-primary-container: #1E40AF;
+  --c-primary-fill: #00288E;
+  --c-primary-fill-hover: #1E40AF;
+  --c-secondary: #006C4A;
+  --c-secondary-container: #82F5C1;
+  --c-on-secondary-container: #003825;
+  --c-error: #BA1A1A;
+  --c-error-container: #FFDAD6;
+  --c-on-error-container: #93000A;
+  --c-surface: #F9F9FB;
+  --c-page-bg: #F9F9FB;
+  --c-surface-lowest: #FFFFFF;
+  --c-surface-low: #F3F3F5;
+  --c-surface-container: #EDEEF0;
+  --c-surface-high: #E8E8EA;
+  --c-on-surface: #1A1C1D;
+  --c-on-surface-variant: #444653;
+  --c-outline: #757684;
+  --c-outline-variant: #C4C5D5;
+
+  /* Variáveis do HeroUI Calendar */
   --accent: #00288E;
   --accent-foreground: #FFFFFF;
   --border: #C4C5D5;
   --focus: #00288E;
 }
 
+/* ==========================================================================
+ * PLANO 2 ("plano2") — Periwinkle, Lilás/Rosa Pastel e Marinho Suave
+ * Baseado na paleta pastel azul-gelo -> violeta -> rosa com tipografia marinho
+ * ========================================================================== */
+html[data-paleta="plano2"] {
+  --c-primary: #5E6AD2;
+  --c-on-primary: #FFFFFF;
+  --c-primary-container: #4E58BE;
+  --c-primary-fill: linear-gradient(95deg, #5B8AF5 0%, #9E6FF4 52%, #EA64C8 100%);
+  --c-primary-fill-hover: linear-gradient(95deg, #4B79E6 0%, #8C5CE5 52%, #D752B5 100%);
+  --c-secondary: #C0358E;
+  --c-secondary-container: #FCE6F5;
+  --c-on-secondary-container: #731853;
+  --c-error: #BA1A1A;
+  --c-error-container: #FFE2E5;
+  --c-on-error-container: #8C1020;
+  --c-surface: #F2F6FF;
+  --c-page-bg: linear-gradient(135deg, #E6F1FF 0%, #F5F7FF 48%, #FDF1FA 100%);
+  --c-surface-lowest: #FFFFFF;
+  --c-surface-low: #F5F3FF;
+  --c-surface-container: #FCE9F7;
+  --c-surface-high: #E2E7FA;
+  --c-on-surface: #222B45;
+  --c-on-surface-variant: #5C6684;
+  --c-outline: #8B95B5;
+  --c-outline-variant: #D6DDF4;
+
+  /* Variáveis do HeroUI Calendar */
+  --accent: #7A6FF0;
+  --accent-foreground: #FFFFFF;
+  --border: #D6DDF4;
+  --focus: #5E6AD2;
+}
+
 body {
+  background: var(--c-page-bg);
+  background-attachment: fixed;
   @apply bg-light-surface text-light-on-surface font-body antialiased;
 }
 [hidden] {
   display: none !important;
+}
+svg {
+  shape-rendering: geometricPrecision;
 }
 
 @utility foco {
@@ -23,10 +88,21 @@ body {
 /* Componentes do design system (foco padronizado com borda/anel de 1px) */
 @layer components {
   .btn-primario {
+    background: var(--c-primary-fill);
     @apply foco inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md
-      rounded-full bg-light-primary text-light-on-primary font-label text-label-lg border border-light-primary
-      hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer
+      rounded-full text-light-on-primary font-label text-label-lg border border-transparent
+      transition-all duration-state-change cursor-pointer
       disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-primario:hover:not(:disabled) {
+    background: var(--c-primary-fill-hover);
+  }
+  .indicador-ativo {
+    background: var(--c-primary-fill);
+    border-color: transparent;
+  }
+  .barra-progresso-ativa {
+    background: var(--c-primary-fill);
   }
   .btn-secundario {
     @apply foco inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md
@@ -43,7 +119,7 @@ body {
   }
 }
 
-/* Modo Alto Contraste (fundo escuro, texto branco e acentos amarelos) */
+/* Modo Alto Contraste (sobrepõe qualquer paleta ativa) */
 html.hc-mode {
   --accent: #FACC15;
   --accent-foreground: #0F1115;
@@ -60,7 +136,7 @@ html.hc-mode {
 }
 html.hc-mode body,
 html.hc-mode .hc-surface {
-  background-color: #0F1115 !important;
+  background: #0F1115 !important;
   color: #FFFFFF !important;
   border-color: #FACC15 !important;
 }
@@ -68,7 +144,7 @@ html.hc-mode .hc-card,
 html.hc-mode .btn-secundario,
 html.hc-mode .cartao,
 html.hc-mode .campo {
-  background-color: #1A1D24 !important;
+  background: #1A1D24 !important;
   color: #FFFFFF !important;
   border-color: #FACC15 !important;
 }
@@ -79,8 +155,9 @@ html.hc-mode .hc-muted {
   color: #FDE047 !important;
 }
 html.hc-mode .hc-primary-btn,
-html.hc-mode .btn-primario {
-  background-color: #FACC15 !important;
+html.hc-mode .btn-primario,
+html.hc-mode .indicador-ativo {
+  background: #FACC15 !important;
   color: #0F1115 !important;
   border-color: #FACC15 !important;
 }
@@ -90,12 +167,13 @@ html.hc-mode .hc-primary-btn * {
 html.hc-mode .hc-accent-text {
   color: #FACC15 !important;
 }
-html.hc-mode .hc-accent-bg {
-  background-color: #FACC15 !important;
+html.hc-mode .hc-accent-bg,
+html.hc-mode .barra-progresso-ativa {
+  background: #FACC15 !important;
 }
 html.hc-mode .hc-selected {
   border-color: #FACC15 !important;
-  background-color: #242936 !important;
+  background: #242936 !important;
 }
 html.hc-mode footer,
 html.hc-mode header,

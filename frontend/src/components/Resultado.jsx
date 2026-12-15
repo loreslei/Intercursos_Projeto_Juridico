@@ -1,22 +1,33 @@
-import { useState } from "react";
-import { AlertTriangle, BadgeCheck, Check, Download, Loader2, RefreshCw } from "lucide-react";
+import { useMemo, useState } from "react";
+import { AlertTriangle, BadgeCheck, Check, Download, Loader2, Lock, RefreshCw } from "lucide-react";
 import DatePickerField from "@/components/ui/date-picker-field";
 import { gerarPdf } from "../pdf";
 
 export default function Resultado({ resultado, onReiniciar }) {
   const { orgao, justificativa, alerta_urgencia, glossario, documentos } = resultado;
-  const [marcados, setMarcados] = useState({});
+  const [marcadosOpcionais, setMarcadosOpcionais] = useState({});
   const [caso, setCaso] = useState({ oQue: "", quando: "", quem: "" });
   const [gerandoPdf, setGerandoPdf] = useState(false);
 
   const atualizar = (campo) => (e) => setCaso((c) => ({ ...c, [campo]: e.target.value }));
-  const alternarDoc = (id) => setMarcados((m) => ({ ...m, [id]: !m[id] }));
-  const feitos = documentos.filter((d) => marcados[d.id]).length;
+
+  // Documentos obrigatórios ficam permanentemente marcados e não podem ser desmarcados.
+  const marcadosEfetivos = useMemo(
+    () => Object.fromEntries(documentos.map((d) => [d.id, d.obrigatorio || !!marcadosOpcionais[d.id]])),
+    [documentos, marcadosOpcionais]
+  );
+
+  const alternarDoc = (doc) => {
+    if (doc.obrigatorio) return;
+    setMarcadosOpcionais((m) => ({ ...m, [doc.id]: !m[doc.id] }));
+  };
+
+  const feitos = documentos.filter((d) => marcadosEfetivos[d.id]).length;
 
   const baixarPdf = async () => {
     setGerandoPdf(true);
     try {
-      await gerarPdf(resultado, marcados, caso);
+      await gerarPdf(resultado, marcadosEfetivos, caso);
     } finally {
       setGerandoPdf(false);
     }
@@ -29,7 +40,7 @@ export default function Resultado({ resultado, onReiniciar }) {
           role="alert"
           className="flex items-start gap-gutter-md p-gutter-md rounded-md bg-light-error-container text-light-on-error-container border border-light-error font-body text-body-md"
         >
-          <AlertTriangle className="w-[1.375rem] h-[1.375rem] shrink-0 mt-0.5" aria-hidden="true" />{" "}
+          <AlertTriangle size={20} strokeWidth={1.75} absoluteStrokeWidth className="shrink-0 mt-0.5" aria-hidden="true" />{" "}
           <span>{alerta_urgencia}</span>
         </div>
       )}
@@ -44,7 +55,7 @@ export default function Resultado({ resultado, onReiniciar }) {
               <h1 className="font-headline text-headline-lg">{orgao.nome}</h1>
             </div>
             <span className="hc-card inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
-              <BadgeCheck className="w-4 h-4 shrink-0" aria-hidden="true" /> Atendimento gratuito
+              <BadgeCheck size={16} strokeWidth={1.75} absoluteStrokeWidth className="shrink-0" aria-hidden="true" /> Atendimento gratuito
             </span>
           </header>
           <div className="flex flex-col gap-gutter-md max-w-prose">
@@ -83,15 +94,19 @@ export default function Resultado({ resultado, onReiniciar }) {
         </div>
         <div role="group" aria-label="Documentos obrigatórios e recomendados" className="flex flex-col gap-gutter-sm">
           {documentos.map((d) => {
-            const ativo = !!marcados[d.id];
+            const ativo = !!marcadosEfetivos[d.id];
+            const fixo = d.obrigatorio;
             return (
               <button
                 key={d.id}
                 type="button"
                 role="checkbox"
                 aria-checked={ativo}
-                onClick={() => alternarDoc(d.id)}
-                className={`hc-card text-left flex items-center justify-between gap-gutter-md p-gutter-md rounded border cursor-pointer transition-colors duration-state-change focus:outline-none focus-visible:border-light-primary ${
+                aria-disabled={fixo || undefined}
+                onClick={() => alternarDoc(d)}
+                className={`hc-card text-left flex items-center justify-between gap-gutter-md p-gutter-md rounded border transition-colors duration-state-change focus:outline-none focus-visible:border-light-primary ${
+                  fixo ? "cursor-default" : "cursor-pointer"
+                } ${
                   ativo
                     ? "hc-selected border-light-primary bg-light-surface-container-low"
                     : "border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary"
@@ -99,20 +114,27 @@ export default function Resultado({ resultado, onReiniciar }) {
               >
                 <span className="flex flex-col gap-gutter-xs min-w-0">
                   <span className="font-body text-body-md">{d.nome}</span>
-                  <span className="font-label text-label-sm text-light-on-surface-variant hc-muted">
-                    {d.obrigatorio ? "Obrigatório" : "Recomendado"}
-                    {d.descricao ? ` · ${d.descricao}` : ""}
+                  <span className="font-label text-label-sm text-light-on-surface-variant hc-muted inline-flex items-center gap-1.5 flex-wrap">
+                    {fixo ? (
+                      <>
+                        <Lock size={12} strokeWidth={2} absoluteStrokeWidth className="shrink-0" aria-hidden="true" />
+                        <span>Obrigatório (sempre incluído)</span>
+                      </>
+                    ) : (
+                      <span>Recomendado</span>
+                    )}
+                    {d.descricao ? <span>· {d.descricao}</span> : null}
                   </span>
                 </span>
                 <span
                   aria-hidden="true"
-                  className={`w-6 h-6 min-w-[1.5rem] min-h-[1.5rem] aspect-square shrink-0 flex-none rounded-sm border-[1.5px] inline-flex items-center justify-center transition-colors duration-state-change ${
+                  className={`w-[24px] h-[24px] min-w-[24px] min-h-[24px] aspect-square shrink-0 flex-none rounded-[6px] border-[1.5px] inline-flex items-center justify-center transition-colors duration-state-change ${
                     ativo
-                      ? "hc-primary-btn bg-light-primary border-light-primary text-light-on-primary"
+                      ? "hc-primary-btn indicador-ativo text-light-on-primary"
                       : "border-light-outline-variant bg-transparent"
                   }`}
                 >
-                  {ativo && <Check className="w-3.5 h-3.5 stroke-[2.75]" />}
+                  {ativo && <Check size={14} strokeWidth={2.25} absoluteStrokeWidth />}
                 </span>
               </button>
             );
@@ -165,13 +187,13 @@ export default function Resultado({ resultado, onReiniciar }) {
 
       <section className="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm pb-gutter-lg">
         <button type="button" onClick={onReiniciar} className="btn-secundario">
-          <RefreshCw className="w-[1.125rem] h-[1.125rem]" aria-hidden="true" /> Refazer triagem
+          <RefreshCw size={16} strokeWidth={1.75} absoluteStrokeWidth className="shrink-0" aria-hidden="true" /> Refazer triagem
         </button>
         <button type="button" onClick={baixarPdf} disabled={gerandoPdf} className="btn-primario">
           {gerandoPdf ? (
-            <Loader2 className="w-[1.125rem] h-[1.125rem] animate-spin" aria-hidden="true" />
+            <Loader2 size={16} strokeWidth={1.75} absoluteStrokeWidth className="animate-spin shrink-0" aria-hidden="true" />
           ) : (
-            <Download className="w-[1.125rem] h-[1.125rem]" aria-hidden="true" />
+            <Download size={16} strokeWidth={1.75} absoluteStrokeWidth className="shrink-0" aria-hidden="true" />
           )}
           Baixar Meu Guia em PDF
         </button>
