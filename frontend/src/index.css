@@ -152,7 +152,13 @@ svg {
 }
 
 /* Modo Alto Contraste (sobrepõe qualquer paleta ativa) */
-html.hc-mode {
+html.hc-mode,
+html.hc-mode[data-paleta] {
+  --c-on-surface: #FFFFFF;
+  --c-on-surface-variant: #FDE047;
+  --c-primary: #FACC15;
+  --c-on-primary: #0F1115;
+  --c-outline-variant: #FACC15;
   --accent: #FACC15;
   --accent-foreground: #0F1115;
   --surface: #1A1D24;
