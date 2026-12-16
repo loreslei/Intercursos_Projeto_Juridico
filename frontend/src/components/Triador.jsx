@@ -217,35 +217,42 @@ export default function Triador({ onResultado, onVoltar }) {
             </p>
           </div>
 
-          <div className="flex flex-col gap-gutter-md">
-            {PERGUNTAS.map((p, i) => (
-              <fieldset key={p.chave} className="cartao p-gutter-lg flex flex-col gap-gutter-md">
-                <legend className="font-title text-title-lg">
-                  {i + 1}. {p.texto}
-                </legend>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md" role="radiogroup" aria-label={p.texto}>
-                  {[
-                    [true, p.sim],
-                    [false, p.nao],
-                  ].map(([valor, rotulo]) => {
-                    const ativo = respostas[p.chave] === valor;
-                    return (
-                      <button
-                        key={rotulo}
-                        type="button"
-                        role="radio"
-                        aria-checked={ativo}
-                        onClick={() => setRespostas((r) => ({ ...r, [p.chave]: valor }))}
-                        className={`${classeCardOpcao(ativo)} p-gutter-md flex items-center justify-between gap-gutter-md`}
-                      >
-                        <span className="font-label text-label-lg">{rotulo}</span>
-                        <IndicadorRadio ativo={ativo} />
-                      </button>
-                    );
-                  })}
+          <div className="flex flex-col gap-gutter-lg">
+            {PERGUNTAS.map((p, i) => {
+              const tituloId = `pergunta-${p.chave}`;
+              return (
+                <div key={p.chave} className="flex flex-col gap-gutter-sm">
+                  <h2 id={tituloId} className="font-title text-title-lg">
+                    {i + 1}. {p.texto}
+                  </h2>
+                  <div
+                    className="cartao p-gutter-md grid grid-cols-1 sm:grid-cols-2 gap-gutter-md"
+                    role="radiogroup"
+                    aria-labelledby={tituloId}
+                  >
+                    {[
+                      [true, p.sim],
+                      [false, p.nao],
+                    ].map(([valor, rotulo]) => {
+                      const ativo = respostas[p.chave] === valor;
+                      return (
+                        <button
+                          key={rotulo}
+                          type="button"
+                          role="radio"
+                          aria-checked={ativo}
+                          onClick={() => setRespostas((r) => ({ ...r, [p.chave]: valor }))}
+                          className={`${classeCardOpcao(ativo)} p-gutter-md flex items-center justify-between gap-gutter-md`}
+                        >
+                          <span className="font-label text-label-lg">{rotulo}</span>
+                          <IndicadorRadio ativo={ativo} />
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
-              </fieldset>
-            ))}
+              );
+            })}
           </div>
 
           <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant">

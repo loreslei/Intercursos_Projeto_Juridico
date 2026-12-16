@@ -3,7 +3,7 @@ import { AlertTriangle, BadgeCheck, Check, Download, Loader2, Lock, RefreshCw } 
 import DatePickerField from "@/components/ui/date-picker-field";
 import { gerarPdf } from "../pdf";
 
-const LIMITE_RELATO = 30000;
+const LIMITE_RELATO = 10000;
 const LIMITE_OUTRA_PARTE = 200;
 
 export default function Resultado({ resultado, onReiniciar }) {
@@ -168,7 +168,7 @@ export default function Resultado({ resultado, onReiniciar }) {
               maxLength={LIMITE_RELATO}
               value={caso.oQue}
               onChange={atualizar("oQue", LIMITE_RELATO)}
-              className="campo"
+              className="campo min-h-[5.5rem] max-h-60 resize-y overflow-y-auto"
               placeholder="Ex.: O plano de saúde negou a cirurgia indicada pelo médico..."
             />
           </label>
