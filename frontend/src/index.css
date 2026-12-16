@@ -129,6 +129,28 @@ svg {
   }
 }
 
+/* Skeleton shimmer estilo YouTube para carregamento da Etapa 1 */
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background-color: var(--c-surface-high);
+  background-image: linear-gradient(
+    90deg,
+    var(--c-surface-high) 0%,
+    var(--c-surface-lowest) 50%,
+    var(--c-surface-high) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
 /* Modo Alto Contraste (sobrepõe qualquer paleta ativa) */
 html.hc-mode {
   --accent: #FACC15;
@@ -189,6 +211,18 @@ html.hc-mode footer,
 html.hc-mode header,
 html.hc-mode main {
   color: #FFFFFF;
+}
+html.hc-mode .hc-logo {
+  color: #FFFFFF !important;
+}
+html.hc-mode .skeleton-shimmer {
+  background-color: #242936 !important;
+  background-image: linear-gradient(
+    90deg,
+    #242936 0%,
+    #363D50 50%,
+    #242936 100%
+  ) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

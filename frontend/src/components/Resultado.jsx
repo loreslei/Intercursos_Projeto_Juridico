@@ -3,13 +3,19 @@ import { AlertTriangle, BadgeCheck, Check, Download, Loader2, Lock, RefreshCw } 
 import DatePickerField from "@/components/ui/date-picker-field";
 import { gerarPdf } from "../pdf";
 
+const LIMITE_RELATO = 30000;
+const LIMITE_OUTRA_PARTE = 200;
+
 export default function Resultado({ resultado, onReiniciar }) {
   const { orgao, justificativa, alerta_urgencia, glossario, documentos } = resultado;
   const [marcadosOpcionais, setMarcadosOpcionais] = useState({});
   const [caso, setCaso] = useState({ oQue: "", quando: "", quem: "" });
   const [gerandoPdf, setGerandoPdf] = useState(false);
 
-  const atualizar = (campo) => (e) => setCaso((c) => ({ ...c, [campo]: e.target.value }));
+  const atualizar = (campo, limite) => (e) => {
+    const valor = limite ? e.target.value.slice(0, limite) : e.target.value;
+    setCaso((c) => ({ ...c, [campo]: valor }));
+  };
 
   // Documentos obrigatórios ficam permanentemente marcados e não podem ser desmarcados.
   const marcadosEfetivos = useMemo(
@@ -151,11 +157,17 @@ export default function Resultado({ resultado, onReiniciar }) {
         </div>
         <form className="flex flex-col gap-gutter-md" onSubmit={(e) => e.preventDefault()}>
           <label className="flex flex-col gap-gutter-xs">
-            <span className="font-label text-label-md">O que aconteceu?</span>
+            <span className="flex items-baseline justify-between gap-gutter-sm">
+              <span className="font-label text-label-md">O que aconteceu?</span>
+              <span className="font-body text-body-sm text-light-on-surface-variant hc-muted tabular-nums">
+                {caso.oQue.length.toLocaleString("pt-BR")} / {LIMITE_RELATO.toLocaleString("pt-BR")}
+              </span>
+            </span>
             <textarea
               rows={3}
+              maxLength={LIMITE_RELATO}
               value={caso.oQue}
-              onChange={atualizar("oQue")}
+              onChange={atualizar("oQue", LIMITE_RELATO)}
               className="campo"
               placeholder="Ex.: O plano de saúde negou a cirurgia indicada pelo médico..."
             />
@@ -172,11 +184,17 @@ export default function Resultado({ resultado, onReiniciar }) {
               />
             </div>
             <label className="flex flex-col gap-gutter-xs">
-              <span className="font-label text-label-md">Quem é a outra parte?</span>
+              <span className="flex items-baseline justify-between gap-gutter-sm">
+                <span className="font-label text-label-md">Quem é a outra parte?</span>
+                <span className="font-body text-body-sm text-light-on-surface-variant hc-muted tabular-nums">
+                  {caso.quem.length} / {LIMITE_OUTRA_PARTE}
+                </span>
+              </span>
               <input
                 type="text"
+                maxLength={LIMITE_OUTRA_PARTE}
                 value={caso.quem}
-                onChange={atualizar("quem")}
+                onChange={atualizar("quem", LIMITE_OUTRA_PARTE)}
                 className="campo"
                 placeholder="Ex.: Secretaria de Saúde / Plano Exemplo"
               />

@@ -53,7 +53,11 @@ export default function BarraAcessibilidade({ conteudoRef, onInicio }) {
     <header className="hc-surface sticky top-0 z-30 bg-light-surface-container-lowest border-b-[1.5px] border-light-outline-variant">
       <div className="max-w-5xl mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
         <button type="button" onClick={onInicio} className="foco flex items-center gap-gutter-sm rounded text-left cursor-pointer">
-          <LogoGuiaCidadao size={36} className="text-light-on-surface" />
+          <LogoGuiaCidadao
+            size={36}
+            variante={contraste ? "branca" : "padrao"}
+            className={contraste ? "text-white" : "text-light-on-surface"}
+          />
           <span className="flex flex-col">
             <span className="font-headline text-title-lg text-light-on-surface leading-tight">Guia Cidadão</span>
             <span className="font-body text-body-sm text-light-on-surface-variant hc-muted leading-tight">Triador Pré-Processual</span>

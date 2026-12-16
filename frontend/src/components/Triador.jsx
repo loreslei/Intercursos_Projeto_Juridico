@@ -35,6 +35,59 @@ function IndicadorRadio({ ativo }) {
   );
 }
 
+/** Skeleton estilo YouTube exibido enquanto os temas da Etapa 1 carregam. */
+function SkeletonEtapa1() {
+  const linhas = [
+    ["w-56", "w-80"],
+    ["w-44", "w-72"],
+    ["w-52", "w-64"],
+    ["w-64", "w-80"],
+    ["w-60", "w-72"],
+  ];
+
+  return (
+    <section
+      role="status"
+      aria-live="polite"
+      aria-label="Carregando temas do problema"
+      className="flex flex-col gap-gutter-lg"
+    >
+      <span className="sr-only">Carregando temas do problema…</span>
+
+      <div className="flex flex-col gap-gutter-sm">
+        <div className="skeleton-shimmer h-8 w-3/4 max-w-md rounded-sm" />
+        <div className="skeleton-shimmer h-5 w-full max-w-lg rounded-sm" />
+      </div>
+
+      <div className="grid grid-cols-1 gap-gutter-md" aria-hidden="true">
+        {linhas.map(([largTitulo, largDesc], idx) => (
+          <div
+            key={idx}
+            className="cartao p-gutter-lg flex items-center justify-between gap-gutter-md"
+          >
+            <div className="flex items-center gap-gutter-md min-w-0 flex-1">
+              <div className="skeleton-shimmer w-[44px] h-[44px] rounded-sm shrink-0 flex-none" />
+              <div className="flex flex-col gap-2 min-w-0 flex-1">
+                <div className={`skeleton-shimmer h-5 ${largTitulo} max-w-full rounded-sm`} />
+                <div className={`skeleton-shimmer h-4 ${largDesc} max-w-full rounded-sm`} />
+              </div>
+            </div>
+            <div className="skeleton-shimmer w-[24px] h-[24px] rounded-full shrink-0 flex-none" />
+          </div>
+        ))}
+      </div>
+
+      <div
+        aria-hidden="true"
+        className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant"
+      >
+        <div className="skeleton-shimmer h-12 w-40 rounded-full" />
+        <div className="skeleton-shimmer h-12 w-56 rounded-full" />
+      </div>
+    </section>
+  );
+}
+
 export default function Triador({ onResultado, onVoltar }) {
   const [etapa, setEtapa] = useState(1); // 1 = tema; 2 = perfil e urgência
   const [categorias, setCategorias] = useState([]);
@@ -99,11 +152,7 @@ export default function Triador({ onResultado, onVoltar }) {
           {erro}
         </p>
       )}
-      {carregando && (
-        <p className="flex items-center gap-gutter-sm font-label text-label-lg">
-          <Loader2 size={20} strokeWidth={1.75} absoluteStrokeWidth className="animate-spin shrink-0" aria-hidden="true" /> Carregando…
-        </p>
-      )}
+      {carregando && <SkeletonEtapa1 />}
 
       {!carregando && etapa === 1 && (
         <section className="flex flex-col gap-gutter-lg">
